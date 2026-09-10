@@ -66,14 +66,9 @@ func printDocker(environ map[string]any) {
 	var sb strings.Builder
 	for k, v := range environ {
 		sb.WriteString("-e ")
-		sb.WriteString(fmt.Sprintf("%q", k))
+		sb.WriteString(fmt.Sprintf("%s", k))
 		sb.WriteString("=")
-		switch v.(type) {
-		case string, fmt.Stringer:
-			sb.WriteString(fmt.Sprintf("%q", v))
-		default:
-			sb.WriteString(fmt.Sprint(v))
-		}
+		sb.WriteString(fmt.Sprint(v))
 		sb.WriteString(" ")
 	}
 	fmt.Println(sb.String())
@@ -82,14 +77,9 @@ func printDocker(environ map[string]any) {
 func printEnv(environ map[string]any) {
 	var sb strings.Builder
 	for k, v := range environ {
-		sb.WriteString(fmt.Sprintf("%q", k))
+		sb.WriteString(fmt.Sprintf("%s", k))
 		sb.WriteString("=")
-		switch v.(type) {
-		case string, fmt.Stringer:
-			sb.WriteString(fmt.Sprintf("%q", v))
-		default:
-			sb.WriteString(fmt.Sprint(v))
-		}
+		sb.WriteString(fmt.Sprint(v))
 		sb.WriteString(" ")
 	}
 	fmt.Println(sb.String())
