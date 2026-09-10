@@ -1,0 +1,14 @@
+
+def.build_flags: | -trimpath -ldflags='-s -w'
+
+task.all.dep: [
+    | envtkl
+]
+
+task.envtkl.do: [
+    | go build -o build/$(CAKE_TASK) $(build_flags) ./cmd/$(CAKE_TASK)
+]
+
+task.clean.do: [
+    | rm -f ./build/envtkl
+]
