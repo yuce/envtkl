@@ -12,8 +12,9 @@ import (
 )
 
 type Flags struct {
-	Docker bool `env:"Output Docker-compatible environment parameters"`
-	Env    bool `env:"Output env-compatible environment parameters"`
+	Docker    bool `env:"Output Docker-compatible environment parameters"`
+	Env       bool `env:"Output env-compatible environment parameters"`
+	LocalOnly bool `env:"Prevent global ~/.env.global file to b read"`
 }
 
 func makeEnv(m map[string]any) []string {
@@ -40,7 +41,11 @@ func run() error {
 		return errors.New("-Docker/-Env flags are not supported when passing arguments")
 	}
 	m := map[string]any{}
-	if err := env.Load(m, env.WithDefaultGlobalEnvFile()); err != nil {
+	opts := []env.Option{env.UseEnviron(false)}
+	if !flags.LocalOnly {
+		opts = append(opts, env.WithDefaultGlobalEnvFile())
+	}
+	if err := env.Load(m, opts...); err != nil {
 		return err
 	}
 	if flags.Docker {
