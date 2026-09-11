@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"math"
 	"os"
 	"os/exec"
 	"strings"
@@ -15,6 +16,7 @@ type Flags struct {
 	Docker    bool `env:"Output Docker-compatible environment parameters"`
 	Env       bool `env:"Output env-compatible environment parameters"`
 	LocalOnly bool `env:"Prevent global ~/.env.global file to b read"`
+	Nul       bool `env:"Emit the Nul character between environment entries instead of space"`
 }
 
 func makeEnv(m map[string]any) []string {
@@ -27,7 +29,7 @@ func makeEnv(m map[string]any) []string {
 
 func run() error {
 	var flags Flags
-	args, err := clif.Parse(&flags)
+	args, err := clif.Parse(&flags, clif.WithArgMax(math.MaxInt))
 	if err != nil {
 		if clif.IsEarlyExit(err) {
 			return nil
@@ -48,45 +50,49 @@ func run() error {
 	if err := env.Load(m, opts...); err != nil {
 		return err
 	}
+	sep := ' '
+	if flags.Nul {
+		sep = 0
+	}
 	if flags.Docker {
-		printDocker(m)
+		printDocker(m, sep)
 		return nil
 	}
 	if flags.Env {
-		printEnv(m)
+		printEnv(m, sep)
 		return nil
 	}
-	if len(args) < 2 {
+	if len(args) == 0 {
 		return errors.New("command or one of -Docker/-Env flag is required")
 	}
-	return runCmd(os.Args[1:], m)
+	return runCmd(args, m)
 }
 
-func printDocker(environ map[string]any) {
+func printDocker(environ map[string]any, sep rune) {
 	var sb strings.Builder
 	for k, v := range environ {
 		sb.WriteString("-e ")
-		sb.WriteString(fmt.Sprintf("%s", k))
+		sb.WriteString(k)
 		sb.WriteString("=")
 		sb.WriteString(fmt.Sprint(v))
-		sb.WriteString(" ")
+		sb.WriteRune(sep)
 	}
-	fmt.Println(sb.String())
+	_, _ = os.Stdout.WriteString(sb.String())
 }
 
-func printEnv(environ map[string]any) {
+func printEnv(environ map[string]any, sep rune) {
 	var sb strings.Builder
 	for k, v := range environ {
-		sb.WriteString(fmt.Sprintf("%s", k))
+		sb.WriteString(k)
 		sb.WriteString("=")
 		sb.WriteString(fmt.Sprint(v))
-		sb.WriteString(" ")
+		sb.WriteRune(sep)
 	}
-	fmt.Println(sb.String())
+	_, _ = os.Stdout.WriteString(sb.String())
 }
 
 func runCmd(args []string, environ map[string]any) error {
-	cmd := exec.Command(args[1], args[2:]...)
+	cmd := exec.Command(args[0], args[1:]...)
 	cmd.Env = makeEnv(environ)
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
