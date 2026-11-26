@@ -13,10 +13,10 @@ import (
 )
 
 type Flags struct {
-	Docker    bool `env:"Output Docker-compatible environment parameters"`
-	Env       bool `env:"Output env-compatible environment parameters"`
-	LocalOnly bool `env:"Prevent global ~/.env.global file to b read"`
-	Nul       bool `env:"Emit the Nul character between environment entries instead of space"`
+	Docker    bool `clif:"Output Docker-compatible environment parameters"`
+	Env       bool `clif:"Output env-compatible environment parameters"`
+	LocalOnly bool `clif:"Prevent global ~/.env.global file to b read"`
+	Nul       bool `clif:"Emit the Nul character between environment entries instead of space"`
 }
 
 func makeEnv(m map[string]any) []string {
@@ -63,7 +63,8 @@ func run() error {
 		return nil
 	}
 	if len(args) == 0 {
-		return errors.New("command or one of -Docker/-Env flag is required")
+		printEnv(m, '\n')
+		return nil
 	}
 	return runCmd(args, m)
 }
