@@ -7,7 +7,7 @@
 - prints the variables in a format suitable for other tools (e.g. `docker run`,
   or the classic `KEY=value` form).
 
-It is built on top of [`go-env`](https://codeberg.org/yuce/go-env), which reads
+It is built on top of [`go-env`](https://github.com/yuce/go-env), which reads
 configuration from a [Tickle](https://codeberg.org/yuce/tickle) file (`.env.tkl`)
 and falls back to the process environment when the file doesn't define a key.
 
@@ -41,13 +41,13 @@ PORT: 8080
 ## Installation
 
 ```sh
-go install codeberg.org/yuce/envtkl/cmd/envtkl@latest
+go install github.com/yuce/envtkl/cmd/envtkl@latest
 ```
 
 Or build it locally:
 
 ```sh
-git clone https://codeberg.org/yuce/envtkl
+git clone https://github.com/yuce/envtkl
 cd envtkl
 go build -o build/envtkl ./cmd/envtkl
 ```

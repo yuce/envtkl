@@ -8,14 +8,14 @@ import (
 	"os/exec"
 	"strings"
 
-	"codeberg.org/yuce/go-clif"
+	"github.com/yuce/go-clif"
 	"github.com/yuce/go-env"
 )
 
 type Flags struct {
 	Docker    bool `clif:"Output Docker-compatible environment parameters"`
 	Env       bool `clif:"Output env-compatible environment parameters"`
-	LocalOnly bool `clif:"Prevent global ~/.env.global file to b read"`
+	LocalOnly bool `clif:"Prevent global ~/.env.global file to be read"`
 	Nul       bool `clif:"Emit the Nul character between environment entries instead of space"`
 }
 

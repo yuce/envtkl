@@ -3,7 +3,7 @@ module github.com/yuce/envtkl
 go 1.27
 
 require (
-	codeberg.org/yuce/go-clif v0.6.0
+	github.com/yuce/go-clif v0.9.1
 	github.com/yuce/go-env v1.7.1
 )
 
