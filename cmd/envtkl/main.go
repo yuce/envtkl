@@ -9,7 +9,7 @@ import (
 	"strings"
 
 	"codeberg.org/yuce/go-clif"
-	"codeberg.org/yuce/go-env"
+	"github.com/yuce/go-env"
 )
 
 type Flags struct {
